@@ -1,0 +1,348 @@
+/*
+ * Shared stylesheet for both pages.
+ *
+ * Plain, modern CSS — no preprocessor, no framework.  Layout uses
+ * flexbox and grid; nothing depends on a specific viewport size.  The
+ * goal is a clean, readable comparison surface, not a heavily designed
+ * application; rating math is invisible to the user.
+ */
+
+/* ---- Reset & typography ------------------------------------------------ */
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background: #f7f7fb;
+    color: #1f2330;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+                 Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+h1, h2, h3 {
+    margin: 0 0 0.4em 0;
+}
+
+a {
+    color: #2a5fb8;
+}
+
+a:hover {
+    text-decoration: none;
+}
+
+.muted {
+    color: #6b6f7a;
+}
+
+/* ---- Header / footer --------------------------------------------------- */
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 1rem 1.5rem;
+    background: #fff;
+    border-bottom: 1px solid #e3e5ec;
+}
+
+.site-header h1 {
+    font-size: 1.25rem;
+}
+
+.site-header nav a {
+    text-decoration: none;
+}
+
+.site-footer {
+    padding: 1rem 1.5rem;
+    color: #6b6f7a;
+    text-align: center;
+}
+
+/* ---- Page containers --------------------------------------------------- */
+
+.page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.page-compare .prompt-root {
+    background: #fff;
+    border: 1px solid #e3e5ec;
+    border-radius: 12px;
+    padding: 1.25rem;
+    min-height: 220px;
+}
+
+.prompt-question {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+/* ---- Pokémon grid + tiles --------------------------------------------- */
+
+.pokemon-grid {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.pokemon-grid.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.pokemon-grid.grid-4 { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+.pokemon-grid.grid-6 { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+.pokemon-grid.grid-8 { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
+
+.pokemon-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.25rem;
+    padding: 0.75rem 0.5rem;
+    background: #fafafe;
+    border: 2px solid #e3e5ec;
+    border-radius: 10px;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+    transition: border-color 0.1s ease, transform 0.05s ease, background 0.1s ease;
+}
+
+.pokemon-tile:hover {
+    border-color: #b4c2e0;
+    background: #fff;
+}
+
+.pokemon-tile.selected {
+    border-color: #2a5fb8;
+    background: #eef3fc;
+}
+
+.pokemon-tile:active {
+    transform: scale(0.98);
+}
+
+.pokemon-sprite {
+    width: 96px;
+    height: 96px;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.pokemon-name {
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+/* ---- Ranking list ----------------------------------------------------- */
+
+.ranking-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.ranking-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: #fafafe;
+    border: 1px solid #e3e5ec;
+    border-radius: 8px;
+    padding: 0.5rem 0.75rem;
+}
+
+.ranking-index {
+    font-weight: bold;
+    color: #6b6f7a;
+    width: 1.5em;
+    text-align: right;
+}
+
+.ranking-tile {
+    flex-direction: row;
+    flex: 1;
+    justify-content: flex-start;
+    padding: 0.25rem 0.5rem;
+    border: none;
+    background: transparent;
+}
+
+.ranking-tile .pokemon-sprite {
+    width: 48px;
+    height: 48px;
+}
+
+.ranking-tile .pokemon-name {
+    text-align: left;
+}
+
+.ranking-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.ranking-move {
+    background: #fff;
+    border: 1px solid #d8dbe4;
+    border-radius: 4px;
+    width: 1.75em;
+    cursor: pointer;
+    font: inherit;
+}
+
+.ranking-move[disabled] {
+    opacity: 0.4;
+    cursor: default;
+}
+
+/* ---- Criteria pentagon ------------------------------------------------ */
+
+.criteria-panel {
+    background: #fff;
+    border: 1px solid #e3e5ec;
+    border-radius: 12px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.criteria-panel h2 {
+    font-size: 1rem;
+    align-self: flex-start;
+}
+
+.criteria-root {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.criteria-svg {
+    width: 280px;
+    height: 280px;
+    touch-action: none;     /* let pointer events drive the handle on touch */
+    user-select: none;
+}
+
+.criteria-grid {
+    fill: #fafafe;
+    stroke: #d8dbe4;
+    stroke-width: 1;
+}
+
+.criteria-spoke {
+    stroke: #d8dbe4;
+    stroke-width: 1;
+}
+
+.criteria-label {
+    font-size: 11px;
+    fill: #4b5260;
+}
+
+.criteria-handle {
+    fill: #2a5fb8;
+    stroke: #fff;
+    stroke-width: 2;
+}
+
+.link-button {
+    background: none;
+    border: none;
+    color: #2a5fb8;
+    cursor: pointer;
+    padding: 0;
+    margin-top: 0.5rem;
+    font: inherit;
+    text-decoration: underline;
+}
+
+/* ---- Action row ------------------------------------------------------- */
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.primary {
+    background: #2a5fb8;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.6rem 1.25rem;
+    font: inherit;
+    cursor: pointer;
+}
+
+.primary:disabled {
+    background: #b7c2dc;
+    cursor: not-allowed;
+}
+
+.status {
+    font-size: 0.9rem;
+}
+
+.status.ok { color: #1f7a3a; }
+.status.warning { color: #8a6a00; }
+.status.error { color: #a8202a; }
+
+.loading {
+    color: #6b6f7a;
+    font-style: italic;
+}
+
+/* ---- Stats page ------------------------------------------------------- */
+
+.page-stats .stats-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.leaderboard {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border: 1px solid #e3e5ec;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.leaderboard th,
+.leaderboard td {
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid #eef0f4;
+}
+
+.leaderboard th {
+    background: #fafafe;
+    font-weight: 600;
+}
+
+.leaderboard tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.leaderboard td:first-child {
+    text-align: right;
+    color: #6b6f7a;
+    width: 3em;
+}

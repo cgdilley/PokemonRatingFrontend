@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pokémon Popularity — Compare</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Per-deploy configuration: sets window.API_BASE.  Must load first. -->
+    <script src="js/config.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <h1>Pokémon Popularity</h1>
+        <nav><a href="stats.html">View stats →</a></nav>
+    </header>
+
+    <main class="page page-compare">
+        <!-- prompt.js renders the prompt UI into this container. -->
+        <section id="prompt-root" class="prompt-root" aria-live="polite">
+            <p class="loading">Loading first prompt… (the backend may take a moment to wake up.)</p>
+        </section>
+
+        <!-- criteria.js mounts the radar/pentagon control into this container. -->
+        <section class="criteria-panel" aria-label="How did you decide?">
+            <h2>How did you decide? <span class="muted">(optional)</span></h2>
+            <div id="criteria-root" class="criteria-root"></div>
+            <button type="button" id="criteria-reset" class="link-button">Reset</button>
+        </section>
+
+        <section class="actions">
+            <button type="button" id="submit-btn" class="primary" disabled>Submit</button>
+            <span id="status" class="status" role="status"></span>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <small>Anonymous submissions; one client identifier persists in your browser.</small>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

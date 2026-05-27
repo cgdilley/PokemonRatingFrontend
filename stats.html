@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pokémon Popularity — Stats</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/config.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <h1>Pokémon Popularity — Stats</h1>
+        <nav><a href="index.html">← Back to comparing</a></nav>
+    </header>
+
+    <main class="page page-stats">
+        <section class="stats-controls">
+            <label for="category">Category:</label>
+            <select id="category">
+                <option value="global">Global</option>
+                <option value="cuteness">Cuteness</option>
+                <option value="coolness">Coolness</option>
+                <option value="nostalgia">Nostalgia</option>
+                <option value="iconicity">Iconicity</option>
+                <option value="competitive">Competitive design</option>
+            </select>
+            <span id="stats-meta" class="muted"></span>
+        </section>
+
+        <section id="leaderboard-root" class="leaderboard-root" aria-live="polite">
+            <p class="loading">Loading leaderboard…</p>
+        </section>
+
+        <p class="muted">
+            Values shown are <em>computed ratings</em> (ELO and Glicko), not raw vote counts.
+        </p>
+    </main>
+
+    <script type="module" src="js/stats.js"></script>
+</body>
+</html>
